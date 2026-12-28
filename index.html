@@ -127,8 +127,29 @@
     font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa;
   }
-  .sol-note { margin: 8px 0 10px; color: var(--muted); font-size: 14px; }
-  .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sol-note { margin: 8px 0 6px; color: var(--muted); font-size: 14px; }
+  .sol-link { margin: 0 0 10px; font-size: 13px; word-break: break-all; }
+  .sol-link a { color: var(--deep); font-weight: 600; }
+  .detail-block { margin: 10px 0 12px; }
+  .detail-block h4 {
+    margin: 0 0 5px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--deep);
+  }
+  .sol-desc {
+    margin: 0; font-size: 14px; background: #fffbf5; border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 12px; white-space: pre-line;
+  }
+  ol.steps-list, ul.tests-list, ul.constraints-list {
+    margin: 0; padding-left: 22px; font-size: 14px;
+  }
+  ol.steps-list li, ul.tests-list li, ul.constraints-list li { margin: 4px 0; }
+  ul.tests-list { list-style: none; padding-left: 0; display: grid; gap: 5px; }
+  ul.tests-list code {
+    display: block; white-space: pre-wrap; word-break: break-word;
+    background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px;
+    padding: 6px 9px; color: #7c2d12; font-size: 13px;
+  }
+  .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
   .code-pane {
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -187,7 +208,7 @@
     <div class="meta">
       <span class="stat">32 fixes logged</span>
       <span class="stat">9 topics done</span>
-      <span class="stat">Updated 28 Dec 2026, 10:33 PM IST</span>
+      <span class="stat">Updated 28 Dec 2026, 10:40 PM IST</span>
     </div>
     <div class="chips"><span class="chip">Big O (weak on *why* log n)</span><span class="chip">Arrays/Strings</span><span class="chip">Two Pointers</span><span class="chip">Sliding Window</span><span class="chip">Binary Search</span><span class="chip">HashMap</span><span class="chip">Stack</span><span class="chip">Linked List</span><span class="chip">Trees</span></div>
   </header>
@@ -204,6 +225,26 @@
             <span class="sol-tag">Two stacks · O(1) all operations</span>
           </summary>
           <p class="sol-note">Keep a second stack with the minimum at every depth. Pushing and popping stay in sync.</p>
+          <p class="sol-link"><a href="https://leetcode.com/problems/min-stack/description/" target="_blank" rel="noopener">https://leetcode.com/problems/min-stack/description/</a></p>
+          
+          <div class="detail-block">
+            <h4>Description</h4>
+            <p class="sol-desc">Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.
+
+Implement the MinStack class:
+- MinStack() initializes the stack object.
+- void push(int val) pushes the element val onto the stack.
+- void pop() removes the element on the top of the stack.
+- int top() gets the top element of the stack.
+- int getMin() retrieves the minimum element in the stack.
+
+You must implement a solution with O(1) time complexity for each function.</p>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Steps we used</h4>
+            <ol class="steps-list"><li>One extra min variable is not enough: after push(-2), push(0), push(-3), pop(), the old min -2 is lost.</li><li>A sorted second stack breaks stack order; use a min stack that mirrors every main-stack push/pop.</li><li>push(val): append val to mainStack; append min(val, currentMin) to minStack (or val if empty).</li><li>pop(): remove the last element from both stacks.</li><li>top(): return mainStack.last. getMin(): return minStack.last.</li><li>Swift trap: avoid naming a local min because it shadows the min() function.</li></ol>
+          </div>
           <div class="code-grid">
             <div class="code-pane">
               <div class="code-head"><span>Pseudocode</span>
@@ -255,6 +296,16 @@ getMin(): return minStack.last</code></pre>
 }</code></pre>
             </div>
           </div>
+          
+          <div class="detail-block">
+            <h4>Test cases</h4>
+            <ul class="tests-list"><li><code>MinStack(), push(-2), push(0), push(-3), getMin() -&gt; -3</code></li><li><code>pop(), top() -&gt; 0, getMin() -&gt; -2</code></li><li><code>push(4), push(2), pop(), push(7), getMin() -&gt; 4</code></li><li><code>push(2), push(2), pop(), getMin() -&gt; 2</code></li></ul>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Constraints</h4>
+            <ul class="constraints-list"><li>-2^31 &lt;= val &lt;= 2^31 - 1</li><li>pop, top and getMin will always be called on non-empty stacks.</li><li>At most 3 * 10^4 calls will be made to push, pop, top, and getMin.</li></ul>
+          </div>
         </details>
         <details class="solution-card" open>
           <summary>
@@ -262,6 +313,19 @@ getMin(): return minStack.last</code></pre>
             <span class="sol-tag">Monotonic decreasing stack · O(n)</span>
           </summary>
           <p class="sol-note">Stack stores indices waiting for a warmer day. Pop only while today&#x27;s temperature is strictly greater.</p>
+          <p class="sol-link"><a href="https://leetcode.com/problems/daily-temperatures/description/" target="_blank" rel="noopener">https://leetcode.com/problems/daily-temperatures/description/</a></p>
+          
+          <div class="detail-block">
+            <h4>Description</h4>
+            <p class="sol-desc">Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature.
+
+If there is no future day for which this is possible, keep answer[i] == 0 instead.</p>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Steps we used</h4>
+            <ol class="steps-list"><li>Store indices in the stack, not temperatures, so the number of days is i - j.</li><li>Initialize answer with zeros; indices left in the stack at the end stay 0.</li><li>While the stack is not empty and temperatures[i] is strictly greater than temperatures[stack.top], pop j and set answer[j] = i - j.</li><li>Equal temperature is not warmer: [70, 70, 71] must give [2, 1, 0].</li><li>Push index i and continue scanning.</li></ol>
+          </div>
           <div class="code-grid">
             <div class="code-pane">
               <div class="code-head"><span>Pseudocode</span>
@@ -297,6 +361,16 @@ return answer                  // leftover indices stay 0</code></pre>
 }</code></pre>
             </div>
           </div>
+          
+          <div class="detail-block">
+            <h4>Test cases</h4>
+            <ul class="tests-list"><li><code>[73,74,75,71,69,72,76,73] -&gt; [1,1,4,2,1,1,0,0]</code></li><li><code>[30,40,50,60] -&gt; [1,1,1,0]</code></li><li><code>[30,60,90] -&gt; [1,1,0]</code></li><li><code>[70] -&gt; [0]</code></li><li><code>[70,70,70] -&gt; [0,0,0]</code></li><li><code>[50,40,30] -&gt; [0,0,0]</code></li><li><code>[30,31,32,33] -&gt; [1,1,1,0]</code></li><li><code>[70,70,71] -&gt; [2,1,0]</code></li></ul>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Constraints</h4>
+            <ul class="constraints-list"><li>1 &lt;= temperatures.length &lt;= 10^5</li><li>30 &lt;= temperatures[i] &lt;= 100</li></ul>
+          </div>
         </details>
         <details class="solution-card" open>
           <summary>
@@ -304,6 +378,23 @@ return answer                  // leftover indices stay 0</code></pre>
             <span class="sol-tag">Monotonic stack + HashMap · O(n + m)</span>
           </summary>
           <p class="sol-note">Scan nums2. Stack holds numbers waiting for a bigger number; when a bigger number arrives, pop and save it in the map.</p>
+          <p class="sol-link"><a href="https://leetcode.com/problems/next-greater-element-i/description/" target="_blank" rel="noopener">https://leetcode.com/problems/next-greater-element-i/description/</a></p>
+          
+          <div class="detail-block">
+            <h4>Description</h4>
+            <p class="sol-desc">The next greater element of some element x in an array is the first greater element that is to the right of x in the same array.
+
+You are given two distinct 0-indexed integer arrays nums1 and nums2, where nums1 is a subset of nums2.
+
+For each 0 &lt;= i &lt; nums1.length, find the index j such that nums1[i] == nums2[j] and determine the next greater element of nums2[j] in nums2. If there is no next greater element, then the answer for this query is -1.
+
+Return an array ans of length nums1.length such that ans[i] is the next greater element as described above.</p>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Steps we used</h4>
+            <ol class="steps-list"><li>Think of the stack as a waiting room: numbers that have not yet met a bigger number on their right.</li><li>For each num in nums2: while the stack top is smaller than num, pop it and save map[popped] = num.</li><li>Push num onto the stack.</li><li>Anything left in the stack has no next greater element, so its lookup returns -1.</li><li>Answer: nums1.map { map[$0] ?? -1 }. Trace nums2=[1,3,4,2]: map[1]=3, map[3]=4; 4 and 2 stay -&gt; -1. nums1=[4,1,2] -&gt; [-1,3,-1].</li></ol>
+          </div>
           <div class="code-grid">
             <div class="code-pane">
               <div class="code-head"><span>Pseudocode</span>
@@ -340,6 +431,16 @@ return [ map[x] ?? -1 for x in nums1 ]</code></pre>
 }</code></pre>
             </div>
           </div>
+          
+          <div class="detail-block">
+            <h4>Test cases</h4>
+            <ul class="tests-list"><li><code>nums1=[4,1,2], nums2=[1,3,4,2] -&gt; [-1,3,-1]</code></li><li><code>nums1=[2,4], nums2=[1,2,3,4] -&gt; [3,-1]</code></li><li><code>nums1=[5], nums2=[5,10] -&gt; [10]</code></li><li><code>nums1=[5,10], nums2=[5,10] -&gt; [10,-1]</code></li><li><code>nums1=[1,2,3], nums2=[1,2,3,4] -&gt; [2,3,4]</code></li><li><code>nums1=[4,2,1], nums2=[1,3,2,4] -&gt; [-1,4,3]</code></li></ul>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Constraints</h4>
+            <ul class="constraints-list"><li>1 &lt;= nums1.length &lt;= nums2.length &lt;= 1000</li><li>0 &lt;= nums1[i], nums2[i] &lt;= 10^4</li><li>All integers in nums1 and nums2 are unique.</li><li>All integers of nums1 also appear in nums2.</li></ul>
+          </div>
         </details>
         <details class="solution-card" open>
           <summary>
@@ -347,6 +448,17 @@ return [ map[x] ?? -1 for x in nums1 ]</code></pre>
             <span class="sol-tag">Monotonic increasing stack · O(n)</span>
           </summary>
           <p class="sol-note">Stack stores indices with increasing heights. A smaller bar (or sentinel 0) means the popped bar cannot extend further right.</p>
+          <p class="sol-link"><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/description/" target="_blank" rel="noopener">https://leetcode.com/problems/largest-rectangle-in-histogram/description/</a></p>
+          
+          <div class="detail-block">
+            <h4>Description</h4>
+            <p class="sol-desc">Given an array of integers heights representing the histogram&#x27;s bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.</p>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Steps we used</h4>
+            <ol class="steps-list"><li>Stack stores indices, with heights increasing from bottom to top.</li><li>Pop when the current height is SMALLER than the stack top (not bigger). A smaller bar stops the taller bar from extending right.</li><li>When popping index j: height = heights[j]; after the pop, width = i - stack.top - 1 (left boundary = -1 if stack is empty); update maxArea.</li><li>Use a sentinel height 0 at i == n to flush all remaining bars from the stack.</li><li>Check: heights [2,5] must NOT pop 2 when 5 arrives, so the height-2 rectangle gets width 2 and area 4.</li></ol>
+          </div>
           <div class="code-grid">
             <div class="code-pane">
               <div class="code-head"><span>Pseudocode</span>
@@ -398,6 +510,16 @@ return maxArea</code></pre>
 }</code></pre>
             </div>
           </div>
+          
+          <div class="detail-block">
+            <h4>Test cases</h4>
+            <ul class="tests-list"><li><code>[2,1,5,6,2,3] -&gt; 10</code></li><li><code>[2,4] -&gt; 4</code></li><li><code>[1] -&gt; 1</code></li><li><code>[2,2] -&gt; 4</code></li><li><code>[0] -&gt; 0</code></li><li><code>[6,2,5,4,5,1,6] -&gt; 12</code></li></ul>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Constraints</h4>
+            <ul class="constraints-list"><li>1 &lt;= heights.length &lt;= 10^5</li><li>0 &lt;= heights[i] &lt;= 10^4</li></ul>
+          </div>
         </details>
         <details class="solution-card" open>
           <summary>
@@ -405,6 +527,19 @@ return maxArea</code></pre>
             <span class="sol-tag">Heap bubble up · O(log n)</span>
           </summary>
           <p class="sol-note">Append at the end, then swap upward while the parent is greater than the current node.</p>
+          
+          
+          <div class="detail-block">
+            <h4>Description</h4>
+            <p class="sol-desc">MinHeap data-structure operation (not a stand-alone LeetCode problem).
+
+Add a new value to a min-heap stored in an array: the smallest element is always at index 0. After appending, restore the heap property by bubbling the new value up toward the root.</p>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Steps we used</h4>
+            <ol class="steps-list"><li>Append value at the end of the array; currentIndex = count - 1.</li><li>parent = (currentIndex - 1) / 2.</li><li>While currentIndex &gt; 0 and arrHeap[parent] &gt; arrHeap[currentIndex]: swapAt(parent, currentIndex).</li><li>After each swap, move currentIndex = parent and recompute parent = (currentIndex - 1) / 2.</li><li>Stop when currentIndex is 0 or parent &lt;= current.</li><li>Swift syntax traps: Int has no .count on a single index; arrays use swapAt, not swap(at:).</li></ol>
+          </div>
           <div class="code-grid">
             <div class="code-pane">
               <div class="code-head"><span>Pseudocode</span>
@@ -444,6 +579,16 @@ return maxArea</code></pre>
 }</code></pre>
             </div>
           </div>
+          
+          <div class="detail-block">
+            <h4>Test cases</h4>
+            <ul class="tests-list"><li><code>push(0) into [1,3,2,7,4] -&gt; [0,3,1,7,4,2]</code></li><li><code>push(5) into [1,2,3] -&gt; [1,2,3,5] (no swap)</code></li><li><code>push(2) into [1,3,4] -&gt; [1,2,4,3]</code></li><li><code>push(1) into [] -&gt; [1]</code></li></ul>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Constraints</h4>
+            <ul class="constraints-list"><li>Min-heap property: parent &lt;= child for every node.</li><li>Height of the heap is O(log n), so push is O(log n).</li></ul>
+          </div>
         </details>
         <details class="solution-card" open>
           <summary>
@@ -451,6 +596,19 @@ return maxArea</code></pre>
             <span class="sol-tag">Heap sift down · O(log n)</span>
           </summary>
           <p class="sol-note">Save root, move last element to root, then sift down by swapping with the smaller child until heap property is restored.</p>
+          
+          
+          <div class="detail-block">
+            <h4>Description</h4>
+            <p class="sol-desc">MinHeap data-structure operation (not a stand-alone LeetCode problem).
+
+Remove and return the smallest value (the root at index 0). The last array element replaces the root, then we sift down by choosing the smaller child and swapping until the heap property holds again.</p>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Steps we used</h4>
+            <ol class="steps-list"><li>If the heap is empty, return nil.</li><li>Save minValue = arrHeap[0]. Remove the last element and, if the heap is now empty, return minValue.</li><li>Move the last element to the root: arrHeap[0] = last.</li><li>Sift down with i = 0: left = 2*i + 1, right = 2*i + 2.</li><li>If left is out of bounds, stop. Pick smaller = left; if right is in bounds and arrHeap[right] &lt; arrHeap[left], smaller = right.</li><li>If arrHeap[i] &lt;= arrHeap[smaller], stop. Otherwise swapAt(i, smaller), set i = smaller, and repeat.</li><li>Return the saved minValue. Avoid removeFirst() because it shifts the array in O(n).</li></ol>
+          </div>
           <div class="code-grid">
             <div class="code-pane">
               <div class="code-head"><span>Pseudocode</span>
@@ -513,6 +671,16 @@ return maxArea</code></pre>
     return minValue
 }</code></pre>
             </div>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Test cases</h4>
+            <ul class="tests-list"><li><code>pop() on [1,3,2,7,4] -&gt; returns 1, heap becomes [2,3,4,7]</code></li><li><code>pop() on [1] -&gt; returns 1, heap becomes []</code></li><li><code>pop() on [] -&gt; returns nil</code></li><li><code>pop() on [2,3,4,7] -&gt; returns 2, heap becomes [3,7,4] (then sift down if needed)</code></li></ul>
+          </div>
+          
+          <div class="detail-block">
+            <h4>Constraints</h4>
+            <ul class="constraints-list"><li>Min-heap property: parent &lt;= child for every node.</li><li>Sift down moves at most one level per swap, so pop is O(log n).</li></ul>
           </div>
         </details>
   </div>
