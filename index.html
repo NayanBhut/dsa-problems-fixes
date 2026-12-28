@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA — Problems &amp; Fixes (Nayan)</title>
+<style>
+  :root {
+    --bg: #fffaf3;
+    --panel: #ffffff;
+    --ink: #2c1c12;
+    --muted: #7c5f4a;
+    --line: #f1dcc5;
+    --amber: #f59e0b;
+    --orange: #fb923c;
+    --deep: #c2410c;
+    --wash: #fff1df;
+    --fix-bg: #f0fdf4;
+    --fix-ink: #166534;
+    --fix-line: #bbf7d0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top left, #fff3e0 0, var(--bg) 42rem);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 18px 72px; }
+  header.hero {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 12px 30px rgba(194, 65, 12, .08);
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; }
+  .sub { margin: 0; color: var(--muted); }
+  .meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat {
+    background: rgba(255,255,255,.75);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    color: var(--deep);
+    font-weight: 600;
+  }
+  h2 { margin: 34px 0 12px; font-size: 21px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .chip {
+    font-size: 12px; padding: 4px 9px; border-radius: 999px;
+    background: var(--wash); color: var(--deep); border: 1px solid var(--line);
+  }
+  ul.wins { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ul.wins li {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;
+  }
+  ul.wins li span { color: var(--muted); font-size: 14px; }
+  .toolbar {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    margin: 8px 0 16px;
+  }
+  input[type="search"] {
+    flex: 1 1 260px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 15px;
+    outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+  .count { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; gap: 12px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 5px 16px rgba(194, 65, 12, .05);
+  }
+  .card-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .num { font-weight: 800; color: var(--deep); }
+  .badge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; }
+  .badge.topic { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+  .badge.date { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+  .row { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: start; padding: 6px 0; }
+  .row + .row { border-top: 1px dashed var(--line); }
+  .label {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--deep); padding-top: 3px;
+  }
+  .row p { margin: 0; }
+  .row.fix .label { color: var(--fix-ink); }
+  .row.fix p { background: var(--fix-bg); border: 1px solid var(--fix-line); color: #14532d; border-radius: 10px; padding: 7px 10px; }
+  .empty { display: none; padding: 24px; text-align: center; color: var(--muted); }
+  footer { margin-top: 38px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    header.hero { padding: 20px; }
+  }
+  @media print { body { background: #fff; } .toolbar { display: none; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>DSA — Problems &amp; Fixes</h1>
+    <p class="sub">Nayan's Swift interview prep · every bug we caught, and the fix to remember.</p>
+    <div class="meta">
+      <span class="stat">32 fixes logged</span>
+      <span class="stat">9 topics done</span>
+      <span class="stat">Updated 28 Dec 2026, 10:29 PM IST</span>
+    </div>
+    <div class="chips"><span class="chip">Big O (weak on *why* log n)</span><span class="chip">Arrays/Strings</span><span class="chip">Two Pointers</span><span class="chip">Sliding Window</span><span class="chip">Binary Search</span><span class="chip">HashMap</span><span class="chip">Stack</span><span class="chip">Linked List</span><span class="chip">Trees</span></div>
+  </header>
+
+  <h2>Completed so far</h2>
+  <ul class="wins"><li><strong>LC 155 — Min Stack</strong><span>Solved with two synchronized stacks; min history kept per push/pop.</span></li><li><strong>LC 739 — Daily Temperatures</strong><span>Recall fixed: store indices, pop only on strictly greater, zero-initialize answer.</span></li><li><strong>LC 496 — Next Greater Element I</strong><span>Recall fixed: stack holds waiting numbers; map popped number to current number.</span></li><li><strong>LC 84 — Largest Rectangle in Histogram</strong><span>Recall fixed: pop when a smaller bar arrives; width = i - stack.top - 1.</span></li><li><strong>MinHeap.push</strong><span>Built and traced: append, bubble up while parent &gt; child, swapAt, move up.</span></li></ul>
+
+  <h2>Problems &amp; fixes</h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search topic, problem, or fix…" aria-label="Search problems and fixes">
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="cards">
+    
+        <article class="card" data-search="swift force-unwrapping `stack.last!` use `guard let` (repeat of #7) 2026-12-27">
+          <div class="card-top">
+            <span class="num">#32</span>
+            <span class="badge topic">Swift</span>
+            <span class="badge date">2026-12-27</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>force-unwrapping `stack.last!`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>use `guard let` (repeat of #7)</p></div>
+        </article>
+        <article class="card" data-search="daily temperatures planning to fill zeros at the end initialize `answer` with zeros so leftover stack indices stay 0 2026-12-27">
+          <div class="card-top">
+            <span class="num">#31</span>
+            <span class="badge topic">Daily Temperatures</span>
+            <span class="badge date">2026-12-27</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>planning to fill zeros at the end</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>initialize `answer` with zeros so leftover stack indices stay 0</p></div>
+        </article>
+        <article class="card" data-search="daily temperatures popping when new temp is &gt;= top pop only on strictly greater; equal is not warmer (`[70,70,71]`) 2026-12-27">
+          <div class="card-top">
+            <span class="num">#30</span>
+            <span class="badge topic">Daily Temperatures</span>
+            <span class="badge date">2026-12-27</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>popping when new temp is &gt;= top</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>pop only on strictly greater; equal is not warmer (`[70,70,71]`)</p></div>
+        </article>
+        <article class="card" data-search="daily temperatures storing temperatures instead of indices store indices so days = `i - j` 2026-12-27">
+          <div class="card-top">
+            <span class="num">#29</span>
+            <span class="badge topic">Daily Temperatures</span>
+            <span class="badge date">2026-12-27</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>storing temperatures instead of indices</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>store indices so days = `i - j`</p></div>
+        </article>
+        <article class="card" data-search="core swift `if let min = ...` shadows the `min` function use a different local name like `currentmin` 2026-12-26">
+          <div class="card-top">
+            <span class="num">#28</span>
+            <span class="badge topic">Core</span>
+            <span class="badge date">2026-12-26</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Swift `if let min = ...` shadows the `min` function</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>use a different local name like `currentMin`</p></div>
+        </article>
+        <article class="card" data-search="min stack separate `currentmin` scalar becomes stale after `pop()` keep min history in a second stack 2026-12-26">
+          <div class="card-top">
+            <span class="num">#27</span>
+            <span class="badge topic">Min Stack</span>
+            <span class="badge date">2026-12-26</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>separate `currentMin` scalar becomes stale after `pop()`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>keep min history in a second stack</p></div>
+        </article>
+        <article class="card" data-search="min stack sorting all values in a second stack / trying to keep the min on top breaks stack order and o(1) pop min stack must mirror the main stack&#x27;s push/pop 2026-12-26">
+          <div class="card-top">
+            <span class="num">#26</span>
+            <span class="badge topic">Min Stack</span>
+            <span class="badge date">2026-12-26</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>sorting all values in a second stack / trying to keep the min on top breaks stack order and O(1) pop</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>min stack must mirror the main stack&#x27;s push/pop</p></div>
+        </article>
+        <article class="card" data-search="min stack one `min` variable forgets the old minimum after `pop()` keep minimum history per main-stack depth 2026-12-26">
+          <div class="card-top">
+            <span class="num">#25</span>
+            <span class="badge topic">Min Stack</span>
+            <span class="badge date">2026-12-26</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>one `min` variable forgets the old minimum after `pop()`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>keep minimum history per main-stack depth</p></div>
+        </article>
+        <article class="card" data-search="core nil handling in swift optionals inside loops — empty result must be handled explicitly  ">
+          <div class="card-top">
+            <span class="num">#24</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>nil handling in Swift optionals inside loops — empty result must be handled explicitly</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core wrong comparison direction under pressure — re-state the invariant before coding  ">
+          <div class="card-top">
+            <span class="num">#23</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Wrong comparison direction under pressure — re-state the invariant before coding</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="off-by-one right/left bounds after a `while` loop — test `[1]` and `[]`  ">
+          <div class="card-top">
+            <span class="num">#22</span>
+            <span class="badge topic">Off-by-one</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>right/left bounds after a `while` loop — test `[1]` and `[]`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core input does not count as extra space (but the output does)  ">
+          <div class="card-top">
+            <span class="num">#21</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Input does not count as extra space (but the output does)</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core never modify an array while looping over it  ">
+          <div class="card-top">
+            <span class="num">#20</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Never modify an array while looping over it</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core substring ≠ subsequence  ">
+          <div class="card-top">
+            <span class="num">#19</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Substring ≠ subsequence</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core `array(s)` once, not `string(s[i])` inside a loop  ">
+          <div class="card-top">
+            <span class="num">#18</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>`Array(s)` once, not `String(s[i])` inside a loop</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core `sorted()` costs o(n) extra space  ">
+          <div class="card-top">
+            <span class="num">#17</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>`sorted()` costs O(n) extra space</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="binary search `mid+1` / `mid-1`; never `lo = mid`  ">
+          <div class="card-top">
+            <span class="num">#16</span>
+            <span class="badge topic">Binary search</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>`mid+1` / `mid-1`; never `lo = mid`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core serialize with separators and nil markers  ">
+          <div class="card-top">
+            <span class="num">#15</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Serialize with separators and nil markers</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core `maxsum` starts at `int.min`, not 0  ">
+          <div class="card-top">
+            <span class="num">#14</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>`maxSum` starts at `Int.min`, not 0</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core lca nodes can be anywhere, not only direct children  ">
+          <div class="card-top">
+            <span class="num">#13</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>LCA nodes can be anywhere, not only direct children</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core validate bst needs dfs min/max bounds — plain bfs passes `[5,1,4,null,null,3,6]`  ">
+          <div class="card-top">
+            <span class="num">#12</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Validate BST needs DFS min/max bounds — plain BFS passes `[5,1,4,null,null,3,6]`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core invert tree swaps in place, do not rebuild  ">
+          <div class="card-top">
+            <span class="num">#11</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Invert tree swaps in place, do not rebuild</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core loop condition on a reference vs value (`while let node = node.next` needs a local)  ">
+          <div class="card-top">
+            <span class="num">#10</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Loop condition on a reference vs value (`while let node = node.next` needs a local)</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core uninitialised dummy node `nil?.next` does nothing ">
+          <div class="card-top">
+            <span class="num">#9</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Uninitialised dummy node</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>`nil?.next` does nothing</p></div>
+        </article>
+        <article class="card" data-search="rpn first pop is the right operand  ">
+          <div class="card-top">
+            <span class="num">#8</span>
+            <span class="badge topic">RPN</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>first pop is the right operand</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core never force-unwrap `stack.last` `guard let` ">
+          <div class="card-top">
+            <span class="num">#7</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Never force-unwrap `stack.last`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>`guard let`</p></div>
+        </article>
+        <article class="card" data-search="core `&quot;)&quot;` with empty stack return false, not crash ">
+          <div class="card-top">
+            <span class="num">#6</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>`&quot;)&quot;` with empty stack</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>return false, not crash</p></div>
+        </article>
+        <article class="card" data-search="core count starts at 1 when looking for length/next index — check base  ">
+          <div class="card-top">
+            <span class="num">#5</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Count starts at 1 when looking for length/next index — check base</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core `array(s)` not `array(arrayliteral:)`  ">
+          <div class="card-top">
+            <span class="num">#4</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>`Array(s)` not `Array(arrayLiteral:)`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core subarray target is `&lt;` not `&lt;=` when looking for subarrays &lt; target (and the reverse)  ">
+          <div class="card-top">
+            <span class="num">#3</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Subarray target is `&lt;` not `&lt;=` when looking for subarrays &lt; target (and the reverse)</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core palindrome check must also require `isnumber`  ">
+          <div class="card-top">
+            <span class="num">#2</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Palindrome check must also require `isNumber`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>—</p></div>
+        </article>
+        <article class="card" data-search="core int/int truncation use double ">
+          <div class="card-top">
+            <span class="num">#1</span>
+            <span class="badge topic">Core</span>
+            
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>Int/Int truncation</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>use Double</p></div>
+        </article>
+  </div>
+  <div class="empty" id="empty">No matching fixes.</div>
+
+  <footer>Source: ~/study/dsa/mistakes.md · rebuilt after each completed session.</footer>
+</main>
+<script>
+  const input = document.getElementById('q');
+  const cards = [...document.querySelectorAll('#cards .card')];
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  function applyFilter() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const match = !q || card.dataset.search.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) shown++;
+    }
+    count.textContent = shown + ' of ' + cards.length + ' shown';
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  input.addEventListener('input', applyFilter);
+  applyFilter();
+</script>
+</body>
+</html>
