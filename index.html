@@ -98,13 +98,85 @@
   .row p { margin: 0; }
   .row.fix .label { color: var(--fix-ink); }
   .row.fix p { background: var(--fix-bg); border: 1px solid var(--fix-line); color: #14532d; border-radius: 10px; padding: 7px 10px; }
+  .solutions { display: grid; gap: 14px; }
+  details.solution-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 5px 16px rgba(194, 65, 12, .05);
+  }
+  details.solution-card summary {
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+  details.solution-card summary::-webkit-details-marker { display: none; }
+  details.solution-card summary::before {
+    content: "▸";
+    color: var(--deep);
+    font-weight: 800;
+    transition: transform .15s ease;
+  }
+  details.solution-card[open] summary::before { transform: rotate(90deg); }
+  .sol-title { font-weight: 800; font-size: 17px; }
+  .sol-tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa;
+  }
+  .sol-note { margin: 8px 0 10px; color: var(--muted); font-size: 14px; }
+  .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .code-pane {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #2b1d14;
+  }
+  .code-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 10px;
+    background: #3a261a;
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .code-pane.swift .code-head { background: #1f3324; color: #bbf7d0; }
+  .copy-btn {
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    background: rgba(255,255,255,.1);
+    color: #fff7ed;
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,.2); }
+  .code-pane pre {
+    margin: 0;
+    padding: 12px;
+    overflow-x: auto;
+    color: #fef3c7;
+    font-size: 12.5px;
+    line-height: 1.55;
+    tab-size: 4;
+  }
+  .code-pane.swift pre { color: #dcfce7; }
+  .code-pane code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
   .empty { display: none; padding: 24px; text-align: center; color: var(--muted); }
   footer { margin-top: 38px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 760px) {
+    .code-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 520px) {
     .row { grid-template-columns: 1fr; gap: 2px; }
     header.hero { padding: 20px; }
   }
-  @media print { body { background: #fff; } .toolbar { display: none; } .card { break-inside: avoid; } }
+  @media print { body { background: #fff; } .toolbar { display: none; } .card, details.solution-card { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -115,13 +187,335 @@
     <div class="meta">
       <span class="stat">32 fixes logged</span>
       <span class="stat">9 topics done</span>
-      <span class="stat">Updated 28 Dec 2026, 10:29 PM IST</span>
+      <span class="stat">Updated 28 Dec 2026, 10:33 PM IST</span>
     </div>
     <div class="chips"><span class="chip">Big O (weak on *why* log n)</span><span class="chip">Arrays/Strings</span><span class="chip">Two Pointers</span><span class="chip">Sliding Window</span><span class="chip">Binary Search</span><span class="chip">HashMap</span><span class="chip">Stack</span><span class="chip">Linked List</span><span class="chip">Trees</span></div>
   </header>
 
   <h2>Completed so far</h2>
-  <ul class="wins"><li><strong>LC 155 — Min Stack</strong><span>Solved with two synchronized stacks; min history kept per push/pop.</span></li><li><strong>LC 739 — Daily Temperatures</strong><span>Recall fixed: store indices, pop only on strictly greater, zero-initialize answer.</span></li><li><strong>LC 496 — Next Greater Element I</strong><span>Recall fixed: stack holds waiting numbers; map popped number to current number.</span></li><li><strong>LC 84 — Largest Rectangle in Histogram</strong><span>Recall fixed: pop when a smaller bar arrives; width = i - stack.top - 1.</span></li><li><strong>MinHeap.push</strong><span>Built and traced: append, bubble up while parent &gt; child, swapAt, move up.</span></li></ul>
+  <ul class="wins"><li><strong>LC 155 — Min Stack</strong><span>Solved with two synchronized stacks; min history kept per push/pop.</span></li><li><strong>LC 739 — Daily Temperatures</strong><span>Recall fixed: store indices, pop only on strictly greater, zero-initialize answer.</span></li><li><strong>LC 496 — Next Greater Element I</strong><span>Recall fixed: stack holds waiting numbers; map popped number to current number.</span></li><li><strong>LC 84 — Largest Rectangle in Histogram</strong><span>Recall fixed: pop when a smaller bar arrives; width = i - stack.top - 1.</span></li><li><strong>MinHeap.push</strong><span>Built and traced: append, bubble up while parent &gt; child, swapAt, move up.</span></li><li><strong>MinHeap.pop</strong><span>Sift down: move last to root, choose smaller child, swap until heap property holds.</span></li></ul>
+
+  <h2>Pseudocode &amp; full code — fixes we did</h2>
+  <div class="solutions">
+    
+        <details class="solution-card" open>
+          <summary>
+            <span class="sol-title">LC 155 — Min Stack</span>
+            <span class="sol-tag">Two stacks · O(1) all operations</span>
+          </summary>
+          <p class="sol-note">Keep a second stack with the minimum at every depth. Pushing and popping stay in sync.</p>
+          <div class="code-grid">
+            <div class="code-pane">
+              <div class="code-head"><span>Pseudocode</span>
+                <button class="copy-btn" type="button" data-copy-target="pseudo-0">Copy</button>
+              </div>
+              <pre><code id="pseudo-0">push(x):
+    main.append(x)
+    if minStack is empty:
+        minStack.append(x)
+    else:
+        minStack.append(min(x, minStack.top))
+
+pop():
+    main.removeLast()
+    minStack.removeLast()
+
+top():    return main.last
+getMin(): return minStack.last</code></pre>
+            </div>
+            <div class="code-pane swift">
+              <div class="code-head"><span>Swift — full code</span>
+                <button class="copy-btn" type="button" data-copy-target="swift-0">Copy</button>
+              </div>
+              <pre><code id="swift-0">class MinStack {
+    private var mainStack: [Int] = []
+    private var minStack: [Int] = []
+
+    func push(_ val: Int) {
+        mainStack.append(val)
+        if let currentMin = minStack.last {
+            minStack.append(min(val, currentMin))
+        } else {
+            minStack.append(val)
+        }
+    }
+
+    func pop() {
+        mainStack.removeLast()
+        minStack.removeLast()
+    }
+
+    func top() -&gt; Int {
+        return mainStack.last ?? 0
+    }
+
+    func getMin() -&gt; Int {
+        return minStack.last ?? 0
+    }
+}</code></pre>
+            </div>
+          </div>
+        </details>
+        <details class="solution-card" open>
+          <summary>
+            <span class="sol-title">LC 739 — Daily Temperatures</span>
+            <span class="sol-tag">Monotonic decreasing stack · O(n)</span>
+          </summary>
+          <p class="sol-note">Stack stores indices waiting for a warmer day. Pop only while today&#x27;s temperature is strictly greater.</p>
+          <div class="code-grid">
+            <div class="code-pane">
+              <div class="code-head"><span>Pseudocode</span>
+                <button class="copy-btn" type="button" data-copy-target="pseudo-1">Copy</button>
+              </div>
+              <pre><code id="pseudo-1">answer = array of zeros (length n)
+stack = []                     // indices, temperatures decrease
+
+for i in 0..&lt;n:
+    while stack not empty and temperatures[i] &gt; temperatures[stack.top]:
+        j = stack.pop()
+        answer[j] = i - j      // days waited
+    stack.append(i)
+
+return answer                  // leftover indices stay 0</code></pre>
+            </div>
+            <div class="code-pane swift">
+              <div class="code-head"><span>Swift — full code</span>
+                <button class="copy-btn" type="button" data-copy-target="swift-1">Copy</button>
+              </div>
+              <pre><code id="swift-1">func dailyTemperatures(_ temperatures: [Int]) -&gt; [Int] {
+    var answer = Array(repeating: 0, count: temperatures.count)
+    var stack: [Int] = [] // indices waiting for a warmer day
+
+    for i in 0..&lt;temperatures.count {
+        while let last = stack.last, temperatures[i] &gt; temperatures[last] {
+            stack.removeLast()
+            answer[last] = i - last
+        }
+        stack.append(i)
+    }
+    return answer
+}</code></pre>
+            </div>
+          </div>
+        </details>
+        <details class="solution-card" open>
+          <summary>
+            <span class="sol-title">LC 496 — Next Greater Element I</span>
+            <span class="sol-tag">Monotonic stack + HashMap · O(n + m)</span>
+          </summary>
+          <p class="sol-note">Scan nums2. Stack holds numbers waiting for a bigger number; when a bigger number arrives, pop and save it in the map.</p>
+          <div class="code-grid">
+            <div class="code-pane">
+              <div class="code-head"><span>Pseudocode</span>
+                <button class="copy-btn" type="button" data-copy-target="pseudo-2">Copy</button>
+              </div>
+              <pre><code id="pseudo-2">map = empty dictionary        // number -&gt; next greater number
+stack = []                    // numbers waiting for a bigger number
+
+for num in nums2:
+    while stack not empty and stack.top &lt; num:
+        popped = stack.pop()
+        map[popped] = num
+    stack.append(num)
+
+return [ map[x] ?? -1 for x in nums1 ]</code></pre>
+            </div>
+            <div class="code-pane swift">
+              <div class="code-head"><span>Swift — full code</span>
+                <button class="copy-btn" type="button" data-copy-target="swift-2">Copy</button>
+              </div>
+              <pre><code id="swift-2">func nextGreaterElement(_ nums1: [Int], _ nums2: [Int]) -&gt; [Int] {
+    var map: [Int: Int] = [:] // value -&gt; next greater value
+    var stack: [Int] = []     // values waiting for a bigger value
+
+    for num in nums2 {
+        while let top = stack.last, top &lt; num {
+            stack.removeLast()
+            map[top] = num
+        }
+        stack.append(num)
+    }
+
+    return nums1.map { map[$0] ?? -1 }
+}</code></pre>
+            </div>
+          </div>
+        </details>
+        <details class="solution-card" open>
+          <summary>
+            <span class="sol-title">LC 84 — Largest Rectangle in Histogram</span>
+            <span class="sol-tag">Monotonic increasing stack · O(n)</span>
+          </summary>
+          <p class="sol-note">Stack stores indices with increasing heights. A smaller bar (or sentinel 0) means the popped bar cannot extend further right.</p>
+          <div class="code-grid">
+            <div class="code-pane">
+              <div class="code-head"><span>Pseudocode</span>
+                <button class="copy-btn" type="button" data-copy-target="pseudo-3">Copy</button>
+              </div>
+              <pre><code id="pseudo-3">stack = []                    // indices, heights increasing
+maxArea = 0
+n = heights.count
+
+for i in 0...n:               // i == n is sentinel height 0
+    current = (i == n ? 0 : heights[i])
+
+    while stack not empty and heights[stack.top] &gt; current:
+        h = heights[stack.pop()]
+        leftBoundary = stack.top or -1
+        width = i - leftBoundary - 1
+        maxArea = max(maxArea, h * width)
+
+    if i &lt; n:
+        stack.append(i)
+
+return maxArea</code></pre>
+            </div>
+            <div class="code-pane swift">
+              <div class="code-head"><span>Swift — full code</span>
+                <button class="copy-btn" type="button" data-copy-target="swift-3">Copy</button>
+              </div>
+              <pre><code id="swift-3">func largestRectangleArea(_ heights: [Int]) -&gt; Int {
+    var stack: [Int] = [] // indices with increasing heights
+    var maxArea = 0
+    let n = heights.count
+
+    for i in 0...n {
+        let currentHeight = (i == n) ? 0 : heights[i]
+
+        while let last = stack.last, heights[last] &gt; currentHeight {
+            stack.removeLast()
+            let h = heights[last]
+            let leftBoundary = stack.last ?? -1
+            let width = i - leftBoundary - 1
+            maxArea = max(maxArea, h * width)
+        }
+
+        if i &lt; n {
+            stack.append(i)
+        }
+    }
+    return maxArea
+}</code></pre>
+            </div>
+          </div>
+        </details>
+        <details class="solution-card" open>
+          <summary>
+            <span class="sol-title">MinHeap.push</span>
+            <span class="sol-tag">Heap bubble up · O(log n)</span>
+          </summary>
+          <p class="sol-note">Append at the end, then swap upward while the parent is greater than the current node.</p>
+          <div class="code-grid">
+            <div class="code-pane">
+              <div class="code-head"><span>Pseudocode</span>
+                <button class="copy-btn" type="button" data-copy-target="pseudo-4">Copy</button>
+              </div>
+              <pre><code id="pseudo-4">push(value):
+    arr.append(value)
+    i = arr.count - 1
+
+    while i &gt; 0:
+        parent = (i - 1) / 2
+        if arr[parent] &lt;= arr[i]:
+            break
+        swap(arr[parent], arr[i])
+        i = parent</code></pre>
+            </div>
+            <div class="code-pane swift">
+              <div class="code-head"><span>Swift — full code</span>
+                <button class="copy-btn" type="button" data-copy-target="swift-4">Copy</button>
+              </div>
+              <pre><code id="swift-4">class MinHeap {
+    private var arrHeap: [Int] = []
+
+    func push(_ value: Int) {
+        arrHeap.append(value)
+        if arrHeap.count == 1 { return }
+
+        var currentIndex = arrHeap.count - 1
+        var parent = (currentIndex - 1) / 2
+
+        while currentIndex &gt; 0 &amp;&amp; arrHeap[parent] &gt; arrHeap[currentIndex] {
+            arrHeap.swapAt(parent, currentIndex)
+            currentIndex = parent
+            parent = (currentIndex - 1) / 2
+        }
+    }
+}</code></pre>
+            </div>
+          </div>
+        </details>
+        <details class="solution-card" open>
+          <summary>
+            <span class="sol-title">MinHeap.pop</span>
+            <span class="sol-tag">Heap sift down · O(log n)</span>
+          </summary>
+          <p class="sol-note">Save root, move last element to root, then sift down by swapping with the smaller child until heap property is restored.</p>
+          <div class="code-grid">
+            <div class="code-pane">
+              <div class="code-head"><span>Pseudocode</span>
+                <button class="copy-btn" type="button" data-copy-target="pseudo-5">Copy</button>
+              </div>
+              <pre><code id="pseudo-5">pop():
+    if arr is empty: return nil
+    minValue = arr[0]
+    last = arr.removeLast()
+    if arr is now empty: return minValue
+    arr[0] = last
+
+    i = 0
+    while true:
+        left = 2*i + 1
+        right = 2*i + 2
+        if left &gt;= arr.count: break        // no child
+
+        smaller = left
+        if right &lt; arr.count and arr[right] &lt; arr[left]:
+            smaller = right
+
+        if arr[i] &lt;= arr[smaller]: break
+
+        swap(arr[i], arr[smaller])
+        i = smaller
+
+    return minValue</code></pre>
+            </div>
+            <div class="code-pane swift">
+              <div class="code-head"><span>Swift — full code</span>
+                <button class="copy-btn" type="button" data-copy-target="swift-5">Copy</button>
+              </div>
+              <pre><code id="swift-5">func pop() -&gt; Int? {
+    if arrHeap.isEmpty { return nil }
+
+    let minValue = arrHeap[0]
+    let last = arrHeap.removeLast()
+    if arrHeap.isEmpty { return minValue }
+    arrHeap[0] = last
+
+    var i = 0
+    while true {
+        let left = 2 * i + 1
+        let right = 2 * i + 2
+
+        if left &gt;= arrHeap.count { break }
+
+        var smaller = left
+        if right &lt; arrHeap.count &amp;&amp; arrHeap[right] &lt; arrHeap[left] {
+            smaller = right
+        }
+
+        if arrHeap[i] &lt;= arrHeap[smaller] { break }
+
+        arrHeap.swapAt(i, smaller)
+        i = smaller
+    }
+
+    return minValue
+}</code></pre>
+            </div>
+          </div>
+        </details>
+  </div>
 
   <h2>Problems &amp; fixes</h2>
   <div class="toolbar">
@@ -441,6 +835,21 @@
   }
   input.addEventListener('input', applyFilter);
   applyFilter();
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent);
+        const old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = old, 1200);
+      } catch (e) {
+        btn.textContent = 'Select + copy';
+      }
+    });
+  });
 </script>
 </body>
 </html>
