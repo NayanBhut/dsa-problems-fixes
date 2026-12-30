@@ -206,9 +206,9 @@
     <h1>DSA — Problems &amp; Fixes</h1>
     <p class="sub">Nayan's Swift interview prep · every bug we caught, and the fix to remember.</p>
     <div class="meta">
-      <span class="stat">32 fixes logged</span>
+      <span class="stat">34 fixes logged</span>
       <span class="stat">9 topics done</span>
-      <span class="stat">Updated 28 Dec 2026, 10:40 PM IST</span>
+      <span class="stat">Updated 30 Dec 2026, 12:31 PM IST</span>
     </div>
     <div class="chips"><span class="chip">Big O (weak on *why* log n)</span><span class="chip">Arrays/Strings</span><span class="chip">Two Pointers</span><span class="chip">Sliding Window</span><span class="chip">Binary Search</span><span class="chip">HashMap</span><span class="chip">Stack</span><span class="chip">Linked List</span><span class="chip">Trees</span></div>
   </header>
@@ -692,6 +692,24 @@ Remove and return the smallest value (the root at index 0). The last array eleme
   </div>
   <div class="grid" id="cards">
     
+        <article class="card" data-search="minheap.pop after `removelast()`, `.last` is the second-last element (and optional); `left &gt; count` crashes when `left == count` root = saved `last`, and guard `left &gt;= arrheap.count` 2026-12-30">
+          <div class="card-top">
+            <span class="num">#34</span>
+            <span class="badge topic">MinHeap.pop</span>
+            <span class="badge date">2026-12-30</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>after `removeLast()`, `.last` is the second-last element (and optional); `left &gt; count` crashes when `left == count`</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>root = saved `last`, and guard `left &gt;= arrHeap.count`</p></div>
+        </article>
+        <article class="card" data-search="minheap.pop `removefirst()` is o(n) and removes without saving the min separately save `minvalue = arrheap[0]`, use `removelast()`, then move the saved `last` to root 2026-12-30">
+          <div class="card-top">
+            <span class="num">#33</span>
+            <span class="badge topic">MinHeap.pop</span>
+            <span class="badge date">2026-12-30</span>
+          </div>
+          <div class="row problem"><span class="label">Problem</span><p>`removeFirst()` is O(n) and removes without saving the min separately</p></div>
+          <div class="row fix"><span class="label">Fix</span><p>save `minValue = arrHeap[0]`, use `removeLast()`, then move the saved `last` to root</p></div>
+        </article>
         <article class="card" data-search="swift force-unwrapping `stack.last!` use `guard let` (repeat of #7) 2026-12-27">
           <div class="card-top">
             <span class="num">#32</span>
